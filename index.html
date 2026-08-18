@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphin Switch Privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root {
+    --ground: #f5f6f8;
+    --surface: #ffffff;
+    --ink: #12151b;
+    --muted: #59616f;
+    --line: #dfe3ea;
+    --accent: #1f5eff;
+    --accent-soft: #e8eeff;
+    --warn-line: #f0d9c8;
+    --warn-soft: #fdf3ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0d1015;
+      --surface: #151920;
+      --ink: #e8ebf0;
+      --muted: #9aa3b2;
+      --line: #262c36;
+      --accent: #6f97ff;
+      --accent-soft: #17203a;
+      --warn-line: #3a2d24;
+      --warn-soft: #201a16;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0d1015;
+    --surface: #151920;
+    --ink: #e8ebf0;
+    --muted: #9aa3b2;
+    --line: #262c36;
+    --accent: #6f97ff;
+    --accent-soft: #17203a;
+    --warn-line: #3a2d24;
+    --warn-soft: #201a16;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 3.5rem 0 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .lede {
+    color: var(--muted);
+    margin: 0;
+    max-width: 34rem;
+  }
+
+  main { display: flex; flex-direction: column; gap: 3rem; padding-top: 3rem; }
+
+  section { display: flex; flex-direction: column; gap: 0.85rem; scroll-margin-top: 2rem; }
+
+  h2 {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  p, li { margin: 0; }
+
+  ul { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding-left: 1.15rem; }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+
+  table { border-collapse: collapse; width: 100%; min-width: 32rem; }
+
+  th, td { text-align: left; padding: 0.7rem 0.95rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  th {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  td { font-size: 0.95rem; }
+
+  .delete {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .note {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-line);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <span class="eyebrow">Graphin Switch · Android app</span>
+    <h1>Privacy policy and data deletion</h1>
+    <p class="lede">How the Graphin Switch app handles your information, and how to have your account and data removed.</p>
+  </header>
+
+  <main>
+    <section id="collect">
+      <h2>What we collect</h2>
+      <p>Graphin Switch needs an account so your switches can be reached from anywhere over the internet. That account is the only personal information we hold.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Information</th><th scope="col">Why we need it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Your name</td><td>Shown in the app and on your account</td></tr>
+            <tr><td>Your email address</td><td>Signing in and account recovery</td></tr>
+            <tr><td>Account ID</td><td>Linking your switches, rooms, scenes and schedules to you</td></tr>
+            <tr><td>Switch activity</td><td>On/off state, schedules and energy estimates for your own devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We do not collect your location, contacts, photos, messages or files. The app asks for location and Bluetooth permission only because Android requires it to scan for nearby switches; that information stays on your phone.</p>
+    </section>
+
+    <section id="use">
+      <h2>How your information is used</h2>
+      <ul>
+        <li>To sign you in and keep your account working.</li>
+        <li>To control your switches and keep their state in sync across your phones.</li>
+        <li>To run the schedules, scenes and energy estimates you set up.</li>
+      </ul>
+      <p>We do not sell your information, and we do not share it with other companies for advertising. There are no ads in the app.</p>
+    </section>
+
+    <section id="security">
+      <h2>How it is protected</h2>
+      <p>All traffic between the app and our servers is encrypted in transit using HTTPS. Passwords are stored as one-way hashes and are never readable by us or anyone else.</p>
+    </section>
+
+    <section id="delete">
+      <h2>Delete your account and data</h2>
+      <div class="delete">
+        <p>You can ask us to delete your Graphin Switch account and everything stored with it at any time.</p>
+        <ol class="steps">
+          <li>Email <a href="mailto:giga9894866762@gmail.com?subject=Delete%20my%20Graphin%20Switch%20account">giga9894866762@gmail.com</a> from the address you used to sign up.</li>
+          <li>Put <strong>Delete my Graphin Switch account</strong> in the subject line.</li>
+          <li>We confirm the request and delete the account within 30 days.</li>
+        </ol>
+        <p>Deleting removes your account, your name and email, your devices, rooms, scenes, schedules and switch history. Nothing is kept afterwards except records we are required by law to retain.</p>
+      </div>
+      <div class="note">Your physical switches keep working after deletion. They simply lose the cloud connection, and can still be controlled over Bluetooth or in Access Point mode until you set them up again.</div>
+    </section>
+
+    <section id="children">
+      <h2>Children</h2>
+      <p>Graphin Switch is made for adults who own Graphin smart switch hardware. It is not directed at children and we do not knowingly collect information from them.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions about this policy or about your data: <a href="mailto:giga9894866762@gmail.com">giga9894866762@gmail.com</a>, or call <a href="tel:+918807130095">+91 88071 30095</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Graphin Switch</span>
+    <span>Package com.graphin.switch</span>
+    <span>Last updated 19 August 2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
